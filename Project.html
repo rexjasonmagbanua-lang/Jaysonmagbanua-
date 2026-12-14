@@ -1,0 +1,1093 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BarangayConnect | Community Portal</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+
+:root{
+--blue:#155eef;
+--navy:#092653;
+--bg:#f3f6fc;
+--card:#fff;
+--text:#172033;
+--muted:#718096;
+--border:#e1e8f0;
+}
+
+body.dark{
+--bg:#101827;
+--card:#1d2939;
+--text:#f1f5f9;
+--muted:#aab6c8;
+--border:#344054;
+}
+
+body{
+font-family:Arial,sans-serif;
+background:var(--bg);
+color:var(--text);
+line-height:1.6;
+}
+
+button,input,textarea,select{font:inherit}
+button{cursor:pointer;border:0}
+a{text-decoration:none;color:inherit}
+.container{width:92%;max-width:1200px;margin:auto}
+
+header{
+background:var(--card);
+position:sticky;top:0;z-index:100;
+border-bottom:1px solid var(--border);
+}
+
+.navbar{
+height:75px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+}
+
+.logo{font-size:21px;font-weight:bold;color:var(--blue)}
+
+.nav-links{
+display:flex;
+align-items:center;
+gap:19px;
+list-style:none;
+}
+
+.nav-links a{font-size:14px;color:var(--text)}
+.nav-links a:hover{color:var(--blue)}
+
+.btn{
+background:var(--blue);
+color:white;
+padding:11px 18px;
+border-radius:8px;
+font-weight:bold;
+}
+
+.btn:hover{opacity:.85}
+.menu{display:none;background:none;font-size:25px;color:var(--text)}
+
+.hero{
+min-height:480px;
+display:flex;
+align-items:center;
+color:white;
+background:
+linear-gradient(90deg,rgba(5,25,58,.90),rgba(5,25,58,.35)),
+url("barangay-hall.jpg") center/cover no-repeat;
+}
+
+.hero-content{padding:75px 0;max-width:700px}
+.hero h1{font-size:clamp(38px,6vw,58px);line-height:1.15}
+.hero h1 span{color:#ffda55}
+.hero p{margin:20px 0;color:#e5efff;font-size:17px}
+.hero .btn{background:#ffcf36;color:#142b50}
+
+.stats{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:15px;
+margin-top:-35px;
+position:relative;
+}
+
+.stat{
+background:var(--card);
+border:1px solid var(--border);
+padding:20px;
+border-radius:13px;
+text-align:center;
+box-shadow:0 5px 15px #0001;
+}
+
+.stat h2{color:var(--blue);font-size:27px}
+.stat p{color:var(--muted);font-size:13px}
+
+section{padding:60px 0}
+.section-title{text-align:center;margin-bottom:30px}
+.section-title h2{font-size:30px}
+.section-title p{color:var(--muted)}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+gap:18px;
+}
+
+.card{
+background:var(--card);
+border:1px solid var(--border);
+padding:23px;
+border-radius:13px;
+box-shadow:0 4px 15px #00000008;
+}
+
+.card h3{margin:10px 0}
+.card p{font-size:14px;color:var(--muted)}
+.card button{margin-top:15px}
+.icon{font-size:34px}
+
+.tag{
+display:inline-block;
+padding:4px 10px;
+background:#e0ecff;
+color:#155eef;
+border-radius:20px;
+font-size:12px;
+}
+
+.notice{border-left:4px solid var(--blue)}
+
+.form-card{max-width:700px;margin:auto}
+label{display:block;font-size:14px;font-weight:bold;margin-top:12px}
+
+input,textarea,select{
+width:100%;
+padding:12px;
+margin-top:7px;
+border:1px solid var(--border);
+border-radius:8px;
+background:var(--card);
+color:var(--text);
+}
+
+textarea{min-height:110px;resize:vertical}
+
+.result{
+display:none;
+padding:15px;
+margin-top:15px;
+background:var(--bg);
+border-radius:9px;
+overflow-wrap:anywhere;
+}
+
+.modal{
+display:none;
+position:fixed;
+inset:0;
+z-index:200;
+background:#0009;
+align-items:center;
+justify-content:center;
+padding:15px;
+}
+
+.modal-box{
+background:var(--card);
+color:var(--text);
+padding:27px;
+border-radius:15px;
+width:100%;
+max-width:430px;
+max-height:90vh;
+overflow:auto;
+}
+
+.close{
+float:right;
+background:none;
+font-size:25px;
+color:var(--text);
+}
+
+.modal-box .btn{width:100%;margin-top:18px}
+.link-btn{background:none;color:var(--blue);margin-top:15px}
+
+.dashboard{display:none;padding:45px 0;min-height:70vh}
+
+.dash-header{
+display:flex;
+justify-content:space-between;
+align-items:center;
+flex-wrap:wrap;
+gap:15px;
+margin-bottom:25px;
+}
+
+.table-wrap{overflow-x:auto;margin-top:15px}
+table{width:100%;border-collapse:collapse;min-width:550px}
+th,td{padding:12px;text-align:left;border-bottom:1px solid var(--border);font-size:13px}
+th{color:var(--blue)}
+
+.action{
+padding:7px 10px;
+border-radius:5px;
+background:var(--blue);
+color:white;
+margin:2px;
+}
+
+.reject{background:#dc3545}
+.approved{color:#16a34a;font-weight:bold}
+.pending{color:#d97706;font-weight:bold}
+.rejected{color:#dc3545;font-weight:bold}
+
+footer{
+background:var(--navy);
+color:white;
+padding:40px 0;
+text-align:center;
+}
+
+footer p{color:#cbd5e1;font-size:14px}
+
+.theme{
+position:fixed;
+bottom:20px;
+left:20px;
+padding:12px;
+border-radius:50%;
+background:var(--card);
+color:var(--text);
+box-shadow:0 3px 15px #0002;
+z-index:90;
+}
+
+#toast{
+display:none;
+position:fixed;
+bottom:20px;
+right:20px;
+background:#092653;
+color:white;
+padding:14px 20px;
+border-radius:9px;
+z-index:300;
+max-width:90%;
+}
+
+@media(max-width:800px){
+.menu{display:block}
+.nav-links{
+display:none;
+position:absolute;
+top:75px;
+left:0;
+width:100%;
+background:var(--card);
+padding:20px;
+flex-direction:column;
+align-items:flex-start;
+}
+.nav-links.open{display:flex}
+.hero{min-height:420px}
+.hero-content{padding:60px 0}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<div class="container navbar">
+<div class="logo">🏛️ BarangayConnect</div>
+<button class="menu" id="menuBtn">☰</button>
+
+<ul class="nav-links" id="navLinks">
+<li><a href="#home">Home</a></li>
+<li><a href="#services">Services</a></li>
+<li><a href="#announcements">Announcements</a></li>
+<li><a href="#events">Events</a></li>
+<li><a href="#contact">Contact</a></li>
+<li><button class="btn" id="loginBtn" onclick="openModal('loginModal')">Login</button></li>
+</ul>
+</div>
+</header>
+
+<main id="homePage">
+
+<!-- HERO -->
+
+<section class="hero" id="home">
+<div class="container hero-content">
+<h1>Welcome to<br><span>BarangayConnect!</span></h1>
+<p>Your digital gateway for barangay services, announcements, community updates, and public assistance.</p>
+<a href="#services"><button class="btn">Explore Services →</button></a>
+</div>
+</section>
+
+<!-- STATISTICS -->
+
+<div class="container stats">
+<div class="stat"><h2>1,250+</h2><p>Residents</p></div>
+<div class="stat"><h2 id="totalRequests">0</h2><p>Services Processed</p></div>
+<div class="stat"><h2>24/7</h2><p>Online Access</p></div>
+<div class="stat"><h2>100%</h2><p>Community Focus</p></div>
+</div>
+
+<!-- SERVICES -->
+
+<section id="services">
+<div class="container">
+<div class="section-title">
+<h2>Our Services</h2>
+<p>Easy and convenient barangay services.</p>
+</div>
+
+<div class="grid">
+
+<div class="card">
+<div class="icon">📄</div>
+<h3>Barangay Clearance</h3>
+<p>Request your barangay clearance online.</p>
+<button class="btn" onclick="requestDocument('Barangay Clearance')">Apply Now</button>
+</div>
+
+<div class="card">
+<div class="icon">🏠</div>
+<h3>Certificate of Residency</h3>
+<p>Request proof of your residence.</p>
+<button class="btn" onclick="requestDocument('Certificate of Residency')">Apply Now</button>
+</div>
+
+<div class="card">
+<div class="icon">📢</div>
+<h3>Submit Complaint</h3>
+<p>Report community concerns and problems.</p>
+<a href="#complaints"><button class="btn">Report Now</button></a>
+</div>
+
+<div class="card">
+<div class="icon">🔍</div>
+<h3>Track Request</h3>
+<p>Check your request status.</p>
+<button class="btn" onclick="openModal('trackModal')">Track Now</button>
+</div>
+
+<div class="card">
+<div class="icon">📅</div>
+<h3>Community Events</h3>
+<p>Discover upcoming barangay activities.</p>
+<a href="#events"><button class="btn">View Events</button></a>
+</div>
+
+<div class="card">
+<div class="icon">☎️</div>
+<h3>Emergency Contacts</h3>
+<p>Find important local contact information.</p>
+<a href="#contact"><button class="btn">View Contacts</button></a>
+</div>
+
+<div class="card">
+<div class="icon">🔔</div>
+<h3>Notifications</h3>
+<p>Check your request updates in your dashboard.</p>
+<button class="btn" onclick="showNotifications()">View Updates</button>
+</div>
+
+<div class="card">
+<div class="icon">👤</div>
+<h3>Resident Account</h3>
+<p>Access your personal resident dashboard.</p>
+<button class="btn" onclick="openModal('loginModal')">My Account</button>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- ANNOUNCEMENTS -->
+
+<section id="announcements">
+<div class="container">
+<div class="section-title">
+<h2>Latest Announcements</h2>
+<p>Stay updated with your barangay.</p>
+</div>
+
+<div class="grid" id="publicAnnouncements">
+<div class="card notice">
+<span class="tag">Community</span>
+<h3>Community Clean-Up Drive</h3>
+<p>Residents are invited to participate in community clean-up activities.</p>
+</div>
+
+<div class="card notice">
+<span class="tag">Public Notice</span>
+<h3>Barangay Assembly</h3>
+<p>Stay informed about upcoming meetings and programs.</p>
+</div>
+
+<div class="card notice">
+<span class="tag">Health</span>
+<h3>Community Health Program</h3>
+<p>Watch for updates about upcoming health programs.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- COMPLAINTS -->
+
+<section id="complaints">
+<div class="container">
+<div class="section-title">
+<h2>Submit a Complaint</h2>
+<p>Your voice matters. Help improve our community.</p>
+</div>
+
+<div class="card form-card">
+<form id="complaintForm">
+
+<label>Full Name</label>
+<input id="complaintName" required placeholder="Enter your full name">
+
+<label>Contact Number</label>
+<input id="complaintPhone" type="tel" required placeholder="Enter phone number">
+
+<label>Complaint Category</label>
+<select id="complaintCategory" required>
+<option value="">Select category</option>
+<option>Noise Complaint</option>
+<option>Garbage Problem</option>
+<option>Road Problem</option>
+<option>Public Safety Concern</option>
+<option>Community Dispute</option>
+<option>Other</option>
+</select>
+
+<label>Description</label>
+<textarea id="complaintDescription" required placeholder="Describe your concern..."></textarea>
+
+<button class="btn">Submit Complaint</button>
+</form>
+<div class="result" id="complaintResult"></div>
+</div>
+</div>
+</section>
+
+<!-- EVENTS -->
+
+<section id="events">
+<div class="container">
+<div class="section-title">
+<h2>Community Events</h2>
+<p>Join and participate in our activities.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="icon">🌱</div>
+<h3>Tree Planting</h3>
+<p>Help protect the environment through community planting activities.</p>
+</div>
+
+<div class="card">
+<div class="icon">⚽</div>
+<h3>Sports Activities</h3>
+<p>Join youth and community sports programs.</p>
+</div>
+
+<div class="card">
+<div class="icon">🤝</div>
+<h3>Barangay Assembly</h3>
+<p>Participate in community discussions and programs.</p>
+</div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+
+<section id="contact">
+<div class="container">
+<div class="section-title">
+<h2>Contact Information</h2>
+<p>Important barangay contact information.</p>
+</div>
+
+<div class="grid">
+<div class="card">
+<div class="icon">🏛️</div>
+<h3>Barangay Hall</h3>
+<p>Address: Enter your barangay address.</p>
+<p>Phone: Enter official contact number.</p>
+</div>
+
+<div class="card">
+<div class="icon">🚑</div>
+<h3>Medical Emergency</h3>
+<p>Enter your verified local emergency contact.</p>
+</div>
+
+<div class="card">
+<div class="icon">🚒</div>
+<h3>Fire Department</h3>
+<p>Enter your verified local fire station contact.</p>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+
+<!-- RESIDENT DASHBOARD -->
+
+<section class="dashboard" id="residentDashboard">
+<div class="container">
+
+<div class="dash-header">
+<div>
+<h1>👋 Resident Dashboard</h1>
+<p id="welcomeResident"></p>
+</div>
+<button class="btn" onclick="logout()">Logout ↗</button>
+</div>
+
+<div class="grid">
+<div class="stat"><h2 id="myTotal">0</h2><p>My Requests</p></div>
+<div class="stat"><h2 id="myPending">0</h2><p>Pending</p></div>
+<div class="stat"><h2 id="myApproved">0</h2><p>Approved</p></div>
+</div>
+
+<div class="card" style="margin-top:25px">
+<h2>📋 My Request History</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Reference</th><th>Service</th><th>Status</th></tr></thead>
+<tbody id="residentTable"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card" style="margin-top:20px">
+<h2>🔔 My Notifications</h2>
+<div id="residentNotifications"></div>
+</div>
+
+</div>
+</section>
+
+<!-- ADMIN DASHBOARD -->
+
+<section class="dashboard" id="adminDashboard">
+<div class="container">
+
+<div class="dash-header">
+<div>
+<h1>⚙️ Admin Dashboard</h1>
+<p>Barangay Management System</p>
+</div>
+<button class="btn" onclick="logout()">Logout ↗</button>
+</div>
+
+<div class="grid">
+<div class="stat"><h2 id="adminTotal">0</h2><p>Total Requests</p></div>
+<div class="stat"><h2 id="adminPending">0</h2><p>Pending</p></div>
+<div class="stat"><h2 id="adminApproved">0</h2><p>Approved</p></div>
+</div>
+
+<div class="card" style="margin-top:25px">
+<h2>📋 Manage Resident Requests</h2>
+<div class="table-wrap">
+<table>
+<thead>
+<tr>
+<th>Reference</th>
+<th>Resident</th>
+<th>Service</th>
+<th>Status</th>
+<th>Actions</th>
+</tr>
+</thead>
+<tbody id="adminTable"></tbody>
+</table>
+</div>
+</div>
+
+<div class="card" style="margin-top:25px">
+<h2>📢 Publish Announcement</h2>
+<form id="announcementForm">
+<label>Announcement Title</label>
+<input id="announcementTitle" required>
+<label>Announcement Details</label>
+<textarea id="announcementDetails" required></textarea>
+<button class="btn">Publish Announcement</button>
+</form>
+</div>
+
+<div class="card" style="margin-top:25px">
+<h2>👥 Registered Residents</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Name</th><th>Email</th><th>Account</th></tr></thead>
+<tbody id="usersTable"></tbody>
+</table>
+</div>
+</div>
+
+</div>
+</section>
+
+<footer>
+<div class="container">
+<h2>🏛️ BarangayConnect</h2>
+<p>Connecting People. Building Communities.</p>
+<p style="margin-top:15px">© 2026 BarangayConnect. All Rights Reserved.</p>
+</div>
+</footer>
+
+<!-- LOGIN MODAL -->
+
+<div class="modal" id="loginModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('loginModal')">×</button>
+<h2>Welcome Back!</h2>
+<p>Login to your BarangayConnect account.</p>
+
+<form id="loginForm">
+<label>Email Address</label>
+<input type="email" id="loginEmail" required placeholder="Enter email">
+
+<label>Password</label>
+<input type="password" id="loginPassword" required placeholder="Enter password">
+
+<button class="btn">Login</button>
+</form>
+
+<p style="margin-top:15px">Don't have an account?</p>
+<button class="link-btn" onclick="switchModal()">Register Here</button>
+</div>
+</div>
+
+<!-- REGISTER MODAL -->
+
+<div class="modal" id="registerModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('registerModal')">×</button>
+<h2>Create Account</h2>
+<p>Register as a barangay resident.</p>
+
+<form id="registerForm">
+<label>Full Name</label>
+<input id="regName" required placeholder="Full name">
+
+<label>Email Address</label>
+<input type="email" id="regEmail" required placeholder="Email address">
+
+<label>Password</label>
+<input type="password" id="regPassword" minlength="6" required placeholder="Minimum 6 characters">
+
+<button class="btn">Create Account</button>
+</form>
+</div>
+</div>
+
+<!-- TRACK MODAL -->
+
+<div class="modal" id="trackModal">
+<div class="modal-box">
+<button class="close" onclick="closeModal('trackModal')">×</button>
+<h2>Track Your Request</h2>
+<p>Enter your reference number.</p>
+<input id="trackingNumber" placeholder="BC-123456">
+<button class="btn" onclick="trackRequest()">Track Now</button>
+<div class="result" id="trackingResult"></div>
+</div>
+</div>
+
+<button class="theme" onclick="toggleTheme()">🌙</button>
+<div id="toast"></div>
+
+<script>
+// DATABASE DEMONSTRATION
+let users=JSON.parse(localStorage.getItem("bc_users")||"[]");
+let requests=JSON.parse(localStorage.getItem("bc_requests")||"[]");
+let announcements=JSON.parse(localStorage.getItem("bc_announcements")||"[]");
+
+let currentUser=JSON.parse(sessionStorage.getItem("bc_session")||"null");
+
+const $=id=>document.getElementById(id);
+
+function save(){
+localStorage.setItem("bc_users",JSON.stringify(users));
+localStorage.setItem("bc_requests",JSON.stringify(requests));
+localStorage.setItem("bc_announcements",JSON.stringify(announcements));
+}
+
+function toast(message){
+$("toast").textContent=message;
+$("toast").style.display="block";
+setTimeout(()=>$("toast").style.display="none",3000);
+}
+
+function openModal(id){$(id).style.display="flex"}
+function closeModal(id){$(id).style.display="none"}
+
+function switchModal(){
+closeModal("loginModal");
+openModal("registerModal");
+}
+
+// MOBILE NAVIGATION
+$("menuBtn").onclick=()=>{
+$("navLinks").classList.toggle("open");
+};
+
+document.querySelectorAll(".nav-links a").forEach(a=>{
+a.onclick=()=>$("navLinks").classList.remove("open");
+});
+
+// DARK MODE
+function toggleTheme(){
+document.body.classList.toggle("dark");
+localStorage.setItem("bc_theme",
+document.body.classList.contains("dark")?"dark":"light");
+}
+
+if(localStorage.getItem("bc_theme")==="dark"){
+document.body.classList.add("dark");
+}
+
+// SAFE TEXT DISPLAY
+function safe(text){
+return String(text).replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",
+'"':"&quot;","'":"&#39;"
+})[c]);
+}
+
+// REGISTER
+$("registerForm").onsubmit=function(e){
+e.preventDefault();
+
+let name=$("regName").value.trim();
+let email=$("regEmail").value.trim().toLowerCase();
+let password=$("regPassword").value;
+
+if(users.some(u=>u.email===email)){
+toast("Email already registered!");
+return;
+}
+
+users.push({
+name,email,password,role:"resident"
+});
+
+save();
+this.reset();
+
+closeModal("registerModal");
+openModal("loginModal");
+toast("Account created successfully!");
+};
+
+// LOGIN
+$("loginForm").onsubmit=function(e){
+e.preventDefault();
+
+let email=$("loginEmail").value.trim().toLowerCase();
+let password=$("loginPassword").value;
+
+let user=users.find(u=>
+u.email===email&&u.password===password
+);
+
+if(!user){
+toast("Incorrect email or password!");
+return;
+}
+
+currentUser={
+name:user.name,
+email:user.email,
+role:user.role
+};
+
+sessionStorage.setItem("bc_session",JSON.stringify(currentUser));
+
+this.reset();
+closeModal("loginModal");
+showDashboard();
+toast("Welcome, "+user.name+"!");
+};
+
+// SHOW DASHBOARD
+function showDashboard(){
+
+$("homePage").style.display="none";
+$("residentDashboard").style.display="none";
+$("adminDashboard").style.display="none";
+$("loginBtn").style.display="none";
+
+if(currentUser.role==="admin"){
+$("adminDashboard").style.display="block";
+renderAdmin();
+}else{
+$("residentDashboard").style.display="block";
+renderResident();
+}
+
+window.scrollTo(0,0);
+}
+
+// LOGOUT
+function logout(){
+currentUser=null;
+sessionStorage.removeItem("bc_session");
+
+$("homePage").style.display="block";
+$("residentDashboard").style.display="none";
+$("adminDashboard").style.display="none";
+$("loginBtn").style.display="inline-block";
+
+toast("Successfully logged out!");
+window.scrollTo(0,0);
+}
+
+// REQUEST DOCUMENT
+function requestDocument(type){
+
+if(!currentUser){
+toast("Please login first!");
+openModal("loginModal");
+return;
+}
+
+let id="BC-"+Math.floor(100000+Math.random()*900000);
+
+requests.push({
+id,
+name:currentUser.name,
+email:currentUser.email,
+type,
+status:"Pending",
+date:new Date().toLocaleDateString()
+});
+
+save();
+updateStats();
+toast("Request submitted! Reference: "+id);
+}
+
+// COMPLAINT SUBMISSION
+$("complaintForm").onsubmit=function(e){
+e.preventDefault();
+
+if(!currentUser){
+toast("Please login before submitting!");
+openModal("loginModal");
+return;
+}
+
+let id="BC-"+Math.floor(100000+Math.random()*900000);
+
+requests.push({
+id,
+name:$("complaintName").value.trim(),
+email:currentUser.email,
+phone:$("complaintPhone").value.trim(),
+type:"Complaint: "+$("complaintCategory").value,
+description:$("complaintDescription").value.trim(),
+status:"Pending",
+date:new Date().toLocaleDateString()
+});
+
+save();
+updateStats();
+
+$("complaintResult").style.display="block";
+$("complaintResult").innerHTML=
+"<h3>Successfully Submitted!</h3>"+
+"<p>Your reference number:</p><h2>"+id+"</h2>"+
+"<p>Save this number to track your complaint.</p>";
+
+this.reset();
+};
+
+// TRACK REQUEST
+function trackRequest(){
+
+let id=$("trackingNumber").value.trim().toUpperCase();
+let item=requests.find(r=>r.id===id);
+
+let result=$("trackingResult");
+result.style.display="block";
+
+if(item){
+result.innerHTML=
+"<h3>Request Found!</h3>"+
+"<p>Reference: "+safe(item.id)+"</p>"+
+"<p>Service: "+safe(item.type)+"</p>"+
+"<p>Status: <strong>"+safe(item.status)+"</strong></p>";
+}else{
+result.textContent="No request found. Please check your reference number.";
+}
+}
+
+// RESIDENT DASHBOARD
+function renderResident(){
+
+let mine=requests.filter(r=>r.email===currentUser.email);
+
+$("welcomeResident").textContent="Welcome, "+currentUser.name+"!";
+$("myTotal").textContent=mine.length;
+
+$("myPending").textContent=
+mine.filter(r=>r.status==="Pending").length;
+
+$("myApproved").textContent=
+mine.filter(r=>r.status==="Approved").length;
+
+$("residentTable").innerHTML=mine.map(r=>
+"<tr><td>"+safe(r.id)+"</td>"+
+"<td>"+safe(r.type)+"</td>"+
+"<td class='"+r.status.toLowerCase()+"'>"+safe(r.status)+"</td></tr>"
+).join("")||"<tr><td colspan='3'>No requests yet.</td></tr>";
+
+$("residentNotifications").innerHTML=mine.map(r=>
+"<p>🔔 "+safe(r.id)+" - "+safe(r.type)+
+": <strong>"+safe(r.status)+"</strong></p>"
+).join("")||"<p>No notifications yet.</p>";
+}
+
+// ADMIN DASHBOARD
+function renderAdmin(){
+
+$("adminTotal").textContent=requests.length;
+$("adminPending").textContent=
+requests.filter(r=>r.status==="Pending").length;
+$("adminApproved").textContent=
+requests.filter(r=>r.status==="Approved").length;
+
+$("adminTable").innerHTML=requests.map((r,i)=>
+"<tr>"+
+"<td>"+safe(r.id)+"</td>"+
+"<td>"+safe(r.name)+"</td>"+
+"<td>"+safe(r.type)+"</td>"+
+"<td>"+safe(r.status)+"</td>"+
+"<td>"+
+"<button class='action' onclick='changeStatus("+i+",\"Approved\")'>Approve</button>"+
+"<button class='action reject' onclick='changeStatus("+i+",\"Rejected\")'>Reject</button>"+
+"</td></tr>"
+).join("")||"<tr><td colspan='5'>No submissions yet.</td></tr>";
+
+$("usersTable").innerHTML=users.filter(u=>u.role==="resident").map(u=>
+"<tr><td>"+safe(u.name)+"</td>"+
+"<td>"+safe(u.email)+"</td>"+
+"<td>Resident</td></tr>"
+).join("")||"<tr><td colspan='3'>No residents registered.</td></tr>";
+}
+
+// APPROVE OR REJECT
+function changeStatus(index,status){
+
+requests[index].status=status;
+save();
+renderAdmin();
+updateStats();
+
+toast("Request "+status.toLowerCase()+"!");
+
+}
+
+// PUBLISH ANNOUNCEMENT
+$("announcementForm").onsubmit=function(e){
+e.preventDefault();
+
+if(!currentUser||currentUser.role!=="admin"){
+toast("Administrator access required!");
+return;
+}
+
+announcements.unshift({
+title:$("announcementTitle").value.trim(),
+details:$("announcementDetails").value.trim(),
+date:new Date().toLocaleDateString()
+});
+
+save();
+this.reset();
+renderAnnouncements();
+toast("Announcement published!");
+};
+
+// ANNOUNCEMENTS
+function renderAnnouncements(){
+
+let content=announcements.map(a=>
+"<div class='card notice'>"+
+"<span class='tag'>"+safe(a.date)+"</span>"+
+"<h3>"+safe(a.title)+"</h3>"+
+"<p>"+safe(a.details)+"</p></div>"
+).join("");
+
+$("publicAnnouncements").innerHTML=
+content||"<div class='card'><p>No new announcements.</p></div>";
+}
+
+function showNotifications(){
+
+if(!currentUser){
+toast("Please login first!");
+openModal("loginModal");
+return;
+}
+
+if(currentUser.role==="admin"){
+toast("Check your admin dashboard for new requests.");
+}else{
+showDashboard();
+document.getElementById("residentNotifications").scrollIntoView();
+}
+}
+
+// STATISTICS
+function updateStats(){
+$("totalRequests").textContent=requests.length;
+}
+
+// CLOSE MODALS
+document.querySelectorAll(".modal").forEach(modal=>{
+modal.addEventListener("click",e=>{
+if(e.target===modal)modal.style.display="none";
+});
+});
+
+// DEMO ADMIN ACCOUNT
+// Email: admin@barangay.com
+// Password: admin123
+
+if(!users.some(u=>u.email==="admin@barangay.com")){
+users.push({
+name:"Barangay Administrator",
+email:"admin@barangay.com",
+password:"admin123",
+role:"admin"
+});
+save();
+}
+
+// INITIALIZE
+renderAnnouncements();
+updateStats();
+
+if(currentUser){
+let validUser=users.find(u=>u.email===currentUser.email);
+
+if(validUser){
+currentUser={
+name:validUser.name,
+email:validUser.email,
+role:validUser.role
+};
+sessionStorage.setItem("bc_session",JSON.stringify(currentUser));
+showDashboard();
+}else{
+currentUser=null;
+sessionStorage.removeItem("bc_session");
+}
+}
+
+</script>
+</body>
+</html>
